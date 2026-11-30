@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talks — Theo Rohmann</title>
+  <meta name="description" content="Presentations by Theo Rohmann: knot theory in quantum computers, quantum cryptography (BB84, Shor's algorithm) and a hidden-photon dark-matter search. With slides.">
+  <meta name="author" content="Theo Rohmann">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Theo Rohmann</a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#now">Research</a></li>
+        <li><a href="index.html#lab">Lab</a></li>
+        <li><a href="talks.html" aria-current="page">Talks</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ Hero ============ -->
+    <section class="talks-hero">
+      <div class="container">
+        <canvas class="knot reveal" data-drag data-angle="0.35" role="img" aria-label="A rotating trefoil knot"></canvas>
+        <p class="hint reveal">A trefoil knot — drag to rotate.</p>
+        <h1 class="display reveal d1" style="margin-top:28px">Talks.</h1>
+        <p class="lead reveal d2">Ideas I’ve had the chance to present — from knots in spacetime to quantum-safe keys and the hunt for hidden photons.</p>
+        <nav class="segmented reveal d3" aria-label="Talks on this page">
+          <a href="#knot-theory">Knot Theory</a>
+          <a href="#quantum-cryptography">Quantum Cryptography</a>
+          <a href="#dark-matter">Dark Matter</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============ 1 · Knot theory ============ -->
+    <section class="talk alt" id="knot-theory" aria-labelledby="t1">
+      <div class="container">
+        <div class="talk-head reveal">
+          <span class="eyebrow">Proseminar · Summer semester 2025</span>
+          <h2 class="headline" id="t1">Knot theory in quantum computers?</h2>
+          <p class="lead">Why would physicists care about knots? A journey from Lord Kelvin’s knotted vortex atoms to the mathematics behind topological quantum computing.</p>
+          <div class="meta">
+            <span class="chip"><strong>23 June 2025</strong></span>
+            <span class="chip">Proseminar “Topological Materials as the Basis of New Quantum Technologies”</span>
+            <span class="chip">Universität Hamburg</span>
+            <span class="chip">40 slides · German</span>
+          </div>
+        </div>
+
+        <div class="talk-grid">
+          <div class="reveal">
+            <p class="col-label">What I covered</p>
+            <ol class="chapters">
+              <li><div><strong>What is a knot?</strong><span>A closed curve in space without thickness — formally, a smooth embedding of the circle in ℝ³. Tame and wild knots, and when two knots count as the same (ambient isotopy).</span></div></li>
+              <li><div><strong>Telling knots apart</strong><span>Reidemeister’s three local moves (1926) — and why deciding whether two diagrams show the same knot is still hard.</span></div></li>
+              <li><div><strong>Knot invariants</strong><span>The Alexander polynomial (1928), the Jones polynomial and its skein relation (1984) and the HOMFLY polynomial (1985) that unifies both.</span></div></li>
+              <li><div><strong>Knots in physics</strong><span>Witten’s Chern–Simons theory, Khovanov homology, braiding anyons in topological quantum computers — and knots in polymers and DNA.</span></div></li>
+            </ol>
+          </div>
+
+          <div class="reveal d1">
+            <div class="fact">
+              <h4>The trefoil’s fingerprint</h4>
+              <div class="formula">V(t) = −t<sup>−4</sup> + t<sup>−3</sup> + t<sup>−1</sup></div>
+              <p>The Jones polynomial of the (left-handed) trefoil, worked out in the talk from the skein relation. Its mirror image has V(t<sup>−1</sup>) — so, unlike the Alexander polynomial, Jones can tell the two trefoils apart.</p>
+            </div>
+            <div class="fact">
+              <h4>A short history</h4>
+              <ul class="timeline" style="margin-top:10px">
+                <li><span class="yr">1867</span><span class="ev">Kelvin: atoms as knotted vortices in the ether</span></li>
+                <li><span class="yr">1926</span><span class="ev">Reidemeister moves</span></li>
+                <li><span class="yr">1928</span><span class="ev">Alexander polynomial</span></li>
+                <li><span class="yr">1984</span><span class="ev">Jones polynomial — Fields Medal 1990</span></li>
+                <li><span class="yr">1985</span><span class="ev">HOMFLY polynomial</span></li>
+                <li><span class="yr">1989</span><span class="ev">Witten: knot invariants from quantum field theory</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-actions reveal">
+          <a class="btn" href="assets/slides/Rohmann_Knot-Theory_2025.pdf" target="_blank" rel="noopener">View slides</a>
+          <a class="btn ghost" href="assets/slides/Rohmann_Knot-Theory_2025.pdf" download>Download PDF</a>
+          <span class="note">Slides in German · PDF, 2.5 MB</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2 · Quantum cryptography ============ -->
+    <section class="talk" id="quantum-cryptography" aria-labelledby="t2">
+      <div class="container">
+        <div class="talk-head reveal">
+          <span class="eyebrow">Proseminar · Winter semester 2025/26</span>
+          <h2 class="headline" id="t2"><span class="sr-only">Quantum cryptography.</span><span class="cipher" aria-hidden="true" data-caesar="#cipher-note">Quantum cryptography.</span></h2>
+          <p class="cipher-note" id="cipher-note" aria-hidden="true"></p>
+          <p class="lead">Today’s encryption relies on maths that is hard for classical computers — but not for quantum ones. What breaks, and what quantum physics offers in return.</p>
+          <div class="meta">
+            <span class="chip"><strong>1 December 2025</strong></span>
+            <span class="chip">Proseminar “Photons”</span>
+            <span class="chip">Universität Hamburg</span>
+            <span class="chip">72 slides · German</span>
+          </div>
+        </div>
+
+        <div class="talk-grid">
+          <div class="reveal">
+            <p class="col-label">What I covered</p>
+            <ol class="chapters">
+              <li><div><strong>What is cryptography?</strong><span>From the Caesar cipher to RSA — security that rests on how hard it is to factor the product of two huge primes.</span></div></li>
+              <li><div><strong>The quantum threat</strong><span>Bits vs. qubits, superposition and Shor’s algorithm: the quantum Fourier transform finds the period that reveals the prime factors.</span></div></li>
+              <li><div><strong>Quantum key distribution</strong><span>The BB84 protocol (Bennett &amp; Brassard, 1984) and the no-cloning theorem — why an eavesdropper cannot copy photons unnoticed.</span></div></li>
+              <li><div><strong>Post-quantum cryptography</strong><span>Lattice-, code- and hash-based schemes that resist classical and quantum attacks alike.</span></div></li>
+              <li><div><strong>Outlook</strong><span>QKD already works today; post-quantum cryptography scales more easily — and what Germany’s BSI expects next.</span></div></li>
+            </ol>
+          </div>
+
+          <div class="reveal d1">
+            <div class="fact">
+              <h4>Shor’s algorithm in miniature</h4>
+              <div class="formula">8<sup>r</sup> mod 77 = 1 &nbsp;→&nbsp; r = 10</div>
+              <div class="formula" style="margin-top:0">gcd(8<sup>5</sup> ± 1, 77) = 11, 7</div>
+              <p>The worked example from the talk: the powers of 8 modulo 77 repeat with period 10, and from that period alone the factors 77 = 7 × 11 drop out. Period finding is exactly the step a quantum computer does dramatically faster.</p>
+            </div>
+            <div class="fact">
+              <h4>Why Eve can’t copy a photon</h4>
+              <div class="formula">⟨ψ|φ⟩ = ⟨ψ|φ⟩<sup>2</sup></div>
+              <p>Assume a unitary machine could clone every state. Unitarity then forces this equation — so any two states would have to be identical or orthogonal. BB84’s photon states are neither: the no-cloning theorem.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BB84 interactive -->
+        <div class="bb84 reveal" id="bb84">
+          <div class="bb84-top">
+            <div>
+              <span class="eyebrow">Try it yourself</span>
+              <h3>The BB84 protocol, live.</h3>
+              <p>Alice encodes random bits in the polarization of single photons, each time in a randomly chosen basis (+ or ×). Bob measures in a random basis too. Afterwards they compare bases publicly and keep only the matches. Now let Eve listen in.</p>
+            </div>
+            <div class="bb84-controls">
+              <label class="switch"><input type="checkbox" id="bb84-eve"><span class="track" aria-hidden="true"></span>Eve listens</label>
+              <button class="btn small" id="bb84-run" type="button">Send 16 photons</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <caption class="sr-only">Simulated BB84 exchange of 16 photons. Highlighted columns are kept after basis comparison.</caption>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="bb84-out">
+            <div class="keys" aria-live="polite"></div>
+            <div class="qber"><div class="v">0%</div><div class="l">Quantum bit error rate</div></div>
+          </div>
+          <p class="verdict" aria-live="polite"></p>
+          <noscript><p class="verdict">Enable JavaScript to run the BB84 simulation.</p></noscript>
+        </div>
+
+        <div class="slide-actions reveal">
+          <a class="btn" href="assets/slides/Rohmann_Quantum-Cryptography_2025.pdf" target="_blank" rel="noopener">View slides</a>
+          <a class="btn ghost" href="assets/slides/Rohmann_Quantum-Cryptography_2025.pdf" download>Download PDF</a>
+          <span class="note">Slides in German · PDF, 1.1 MB</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3 · Dark matter ============ -->
+    <section class="talk alt" id="dark-matter" aria-labelledby="t3">
+      <div class="container">
+        <div class="talk-head reveal">
+          <span class="eyebrow">Advanced Physics Lab · Summer semester 2026</span>
+          <h2 class="headline" id="t3">A simple dark-matter detector.</h2>
+          <p class="lead">Hidden photons are a dark-matter candidate beyond the Standard Model. Through kinetic mixing, they could turn into ordinary photons inside a resonant cavity — leaving a tiny peak in a power spectrum. We went looking for it.</p>
+          <div class="meta">
+            <span class="chip"><strong>23 June 2026</strong></span>
+            <span class="chip">With Luise Bethkenhagen</span>
+            <span class="chip">Experiment EXP 19</span>
+          </div>
+        </div>
+
+        <div class="fact-row">
+          <div class="fact reveal">
+            <h4>The haloscope idea</h4>
+            <p style="margin-top:8px">A hidden photon’s mass corresponds to a frequency. If it mixes with ordinary photons, a cavity tuned to that frequency resonantly amplifies the conversion — turning an impossibly faint effect into a measurable signal.</p>
+          </div>
+          <div class="fact reveal d1">
+            <h4>Quality factor</h4>
+            <div class="formula">Q = f<sub>0</sub> / Δf</div>
+            <p>Determined for every plunger position from Lorentzian fits of the resonance — it sets how strongly a signal would be enhanced.</p>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step reveal"><strong>Calibrate</strong><span>Resonance spectra at 23 plunger positions, Lorentzian fits, Q factors.</span></div>
+          <div class="step reveal d1"><strong>Acquire</strong><span>Plunger moved 22 times in 5 mm steps, 50 spectra recorded per position.</span></div>
+          <div class="step reveal d2"><strong>Clean</strong><span>Region of interest around the resonance, polynomial baseline subtracted.</span></div>
+          <div class="step reveal d3"><strong>Search</strong><span>SNR&nbsp;&gt;&nbsp;3 flags a level-I candidate; four consecutive peaks, a level-II candidate.</span></div>
+          <div class="step reveal"><strong>Constrain</strong><span>Turn the noise level into limits on the kinetic-mixing parameter χ.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section contact">
+      <div class="container narrow">
+        <h2 class="headline reveal">Want to hear more?</h2>
+        <p class="lead reveal d1">I’m always happy to talk about any of these topics.</p>
+        <div class="actions center reveal d2">
+          <a class="btn" data-email data-user="theokarl.rohmann" data-domain="gmail.com" href="index.html#contact">Email me</a>
+          <a class="more" href="index.html">Back to home</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span data-year>2026</span> Theo Rohmann · Hamburg, Germany</p>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="talks.html">Talks</a>
+        <a href="cv.html">CV</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
