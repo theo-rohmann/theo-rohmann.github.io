@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -18,7 +18,6 @@
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="index.html">Theo Rohmann</a>
-      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
       <ul class="nav-links" id="nav-links">
         <li><a href="index.html#now">Research</a></li>
         <li><a href="index.html#lab">Lab</a></li>
@@ -27,13 +26,18 @@
         <li><a href="cv.html" aria-current="page">CV</a></li>
         <li><a href="index.html#contact">Contact</a></li>
       </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
     </div>
   </header>
 
   <main id="main" class="cv-wrap">
     <div class="container">
       <div class="cv-toolbar">
-        <p>Curriculum vitae · last updated November 2026</p>
+        <p>Curriculum vitae · last updated December 2026</p>
         <button class="btn small" type="button" data-print>Save as PDF</button>
       </div>
 
@@ -53,102 +57,103 @@
           <h2>Education</h2>
           <div>
             <div class="cv-item">
-              <div class="top"><h3>B.Sc. Physics, Universität Hamburg</h3><span class="date">2023 – 2027 (expected)</span></div>
+              <div class="top"><h3>B.Sc. Physics Universität Hamburg</h3><span class="date">2023-2027 (expected)</span></div>
               <ul><li>Current GPA: 1.79 (German scale, 1.0 = best)</li></ul>
             </div>
             <div class="cv-item">
-              <div class="top"><h3>Pre-university Orientation Program, TUHH</h3><span class="date">2022 – 2023</span></div>
-              <p class="sub">Hamburg University of Technology</p>
+              <div class="top"><h3>Pre-university Orientation-Program at TUHH</h3><span class="date">2022-2023</span></div>
             </div>
             <div class="cv-item">
-              <div class="top"><h3>Abitur, IGS Winsen-Roydorf</h3><span class="date">2013 – 2022</span></div>
+              <div class="top"><h3>Abitur, IGS-Winsen-Roydorf</h3><span class="date">2013-2022</span></div>
               <ul><li>Final grade 1.0</li></ul>
             </div>
           </div>
         </section>
 
         <section class="cv-section">
-          <h2>Experience</h2>
+          <h2>Research Experience</h2>
           <div>
             <div class="cv-item">
-              <div class="top"><h3>Bachelor’s Thesis, Research Group of Prof. Garutti</h3><span class="date">Oct 2026 – Mar 2027</span></div>
-              <p class="sub">Universität Hamburg</p>
+              <div class="top"><h3>Mitacs Globalink Research Intern at Western University, London, Canada</h3><span class="date">Summer 2027 (accepted)</span></div>
               <ul>
-                <li>Optimization of the receiver antenna position within the resonant cavity of the MADMAX dark matter experiment; developing and evaluating a strategy to optimize the antenna position.</li>
+                <li>Research project on “Quantum equivariant diffusion model for 3D de novo molecule design”, group of <a href="https://phulab.org/" target="_blank" rel="noopener">Prof. Pingzhao Hu</a>, funded by Mitacs &amp; DAAD</li>
               </ul>
             </div>
             <div class="cv-item">
-              <div class="top"><h3>Student Research Assistant, Quantum Computing</h3><span class="date">Since Jul 2026</span></div>
-              <p class="sub">Fraunhofer Center for Maritime Logistics and Services CML, Hamburg</p>
+              <div class="top"><h3>Bachelor’s Thesis at Research Group of Prof. Garutti, Universität Hamburg</h3><span class="date">Oct 2026 – Mar 2027</span></div>
               <ul>
-                <li>Work on Quantum Tug Scheduling, a collaborative project aimed at optimizing tugboat dispatching in the Port of Hamburg.</li>
-                <li>Develop and continuously refine MILP and BIP formulations of the scheduling problem and their reformulation as QUBOs for quantum annealing.</li>
-                <li>Investigate tensor network representations of QUBOs and algorithms such as DMRG for solving them.</li>
-                <li>Regularly read and evaluate current research literature on quantum optimization methods; implement and benchmark approaches in Python.</li>
+                <li>Optimization of the receiver antenna position within the resonant cavity of the <a href="https://www.physik.uni-hamburg.de/en/iexp/gruppe-garutti/forschung/the-madmax-experiment.html" target="_blank" rel="noopener">MADMAX dark matter experiment</a>, develop and evaluate a strategy to optimize the antenna position</li>
               </ul>
             </div>
             <div class="cv-item">
-              <div class="top"><h3>Advanced Physics Lab</h3><span class="date">2026</span></div>
-              <p class="sub">Universität Hamburg</p>
+              <div class="top"><h3>Student Research Assistant at Fraunhofer CML, Quantum Computing</h3><span class="date">Since Jul 2026</span></div>
               <ul>
-                <li>Quantum Optics: experimentally compared single-photon and coherent states to demonstrate the quantum nature of light.</li>
-                <li>Radio Astronomy: radio observations with the KRT-3 telescope, from solar calibration to the rotation curve of the Milky Way.</li>
-                <li>Particle Physics: searched for dark matter (hidden photons) in a previously unexplored region of parameter space.</li>
-                <li>Performed measurements and analyzed experimental data using Python.</li>
+                <li>Work on <a href="https://www.portseurope.com/fairplay-towage-fraunhofer-develop-quantum-solution-for-hamburg-tugs/" target="_blank" rel="noopener">Quantum Tug Scheduling</a>, a collaborative project aimed at optimizing tugboat dispatching in the port of Hamburg</li>
+                <li>Develop and continuously refine MILP and BIP formulations of the scheduling problem and their reformulation as QUBOs for quantum annealing</li>
+                <li>Investigate tensor network representations of QUBOs and algorithms such as DMRG for solving them</li>
+                <li>Regularly read and evaluate current research literature on quantum optimization methods, implement and benchmark approaches in Python</li>
               </ul>
             </div>
             <div class="cv-item">
-              <div class="top"><h3>Voluntary 6-week Internship</h3><span class="date">Jan – Feb 2023</span></div>
-              <p class="sub">University Medical Center Hamburg-Eppendorf (UKE), Station 5D / Stroke Unit</p>
+              <div class="top"><h3>Advanced Physics Lab Universität Hamburg</h3><span class="date">2026</span></div>
+              <ul>
+                <li>Quantum Optics: experimentally compared single-photon and coherent states to demonstrate the quantum nature of light</li>
+                <li>Radio Astronomy: analyzed solar radio observations from KRT telescope</li>
+                <li>Particle Physics: searched for dark matter (hidden photons) in a previously unexplored region of parameter space</li>
+                <li>Performed measurements, analyzed experimental data using Python</li>
+              </ul>
             </div>
           </div>
         </section>
 
         <section class="cv-section">
-          <h2>Projects &amp; Talks</h2>
+          <h2>Other Experience</h2>
           <div>
             <div class="cv-item">
-              <div class="top"><h3>Proseminar talk: Quantum Cryptography — BB84 Protocol, Shor’s Algorithm</h3><span class="date">Winter 2025/26</span></div>
-            </div>
-            <div class="cv-item">
-              <div class="top"><h3>Proseminar talk: Knot Theory — Knot Theory in Quantum Computers?</h3><span class="date">Summer 2025</span></div>
-            </div>
-            <div class="cv-item">
-              <div class="top"><h3>School seminar paper: Storage of Solar Energy in Hydrogen</h3><span class="date">2022</span></div>
-              <p class="sub">A criteria-based comparison between hydrogen storage and lithium-ion batteries</p>
+              <div class="top"><h3>Voluntary 6-week Internship, UKE Hamburg, Station 5D/Stroke Unit</h3><span class="date">02.01. – 12.02.2023</span></div>
             </div>
           </div>
         </section>
 
         <section class="cv-section">
-          <h2>Training</h2>
+          <h2>Academic Projects &amp; Presentations</h2>
           <div>
             <div class="cv-item">
-              <div class="top"><h3>IBM Qiskit Global Summer School</h3><span class="date">Jul 2026</span></div>
+              <div class="top"><h3>Presentation on Quantum Cryptography: BB84 Protocol, Shor's Algorithm</h3><span class="date">Proseminar Winter 2025/26</span></div>
             </div>
             <div class="cv-item">
-              <div class="top"><h3>Fundamentals of Programming in Python</h3><span class="date">2024</span></div>
+              <div class="top"><h3>Presentation on Knot Theory: Knot Theory in Quantum Computers?</h3><span class="date">Proseminar Summer 2025</span></div>
             </div>
           </div>
         </section>
 
         <section class="cv-section">
-          <h2>Skills</h2>
+          <h2>Additional Training</h2>
+          <div>
+            <div class="cv-item">
+              <div class="top"><h3>IBM Qiskit Global Summer School</h3><span class="date">July 2026</span></div>
+            </div>
+            <div class="cv-item">
+              <div class="top"><h3>Fundamentals of programming in Python</h3><span class="date">2024</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h2>Skills &amp; Interests</h2>
           <dl class="cv-kv">
             <dt>Technical</dt><dd>Python (NumPy, Matplotlib, Pandas), Git, Qiskit, LaTeX</dd>
-            <dt>Languages</dt><dd>German (native), English (fluent), French (B1, DELF A1 certified)</dd>
+            <dt>Languages</dt><dd>German (native), English (TOEFL iBT 110/120), French (B1, DELF A1 certified)</dd>
             <dt>Interests</dt><dd>Football, Quantum Computing, Biology</dd>
           </dl>
         </section>
-
-        <p class="cv-foot">Slides of all talks: see the Talks page of this website.</p>
       </article>
     </div>
   </main>
 
   <footer class="footer">
     <div class="container">
-      <p>© <span data-year>2026</span> Theo Rohmann · Hamburg, Germany</p>
+      <p>© <span data-year>2026</span> Theo Rohmann · Hamburg, Germany · Made with the help of Claude Opus 5.5</p>
       <nav aria-label="Footer">
         <a href="index.html">Home</a>
         <a href="talks.html">Talks</a>

@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -18,7 +18,6 @@
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="index.html">Theo Rohmann</a>
-      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
       <ul class="nav-links" id="nav-links">
         <li><a href="index.html#now">Research</a></li>
         <li><a href="index.html#lab">Lab</a></li>
@@ -27,6 +26,11 @@
         <li><a href="cv.html">CV</a></li>
         <li><a href="index.html#contact">Contact</a></li>
       </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
     </div>
   </header>
 
@@ -37,8 +41,8 @@
       <div class="container">
         <canvas class="knot reveal" data-drag data-angle="0.35" role="img" aria-label="A rotating trefoil knot"></canvas>
         <p class="hint reveal">A trefoil knot — drag to rotate.</p>
-        <h1 class="display reveal d1" style="margin-top:28px">Talks.</h1>
-        <p class="lead reveal d2">Ideas I’ve had the chance to present — from knots in spacetime to quantum-safe keys.</p>
+        <h1 class="display reveal d1" style="margin-top:28px">Talks</h1>
+        <p class="lead reveal d2">Two talks I gave in Proseminars at Universität Hamburg, with slides.</p>
         <nav class="segmented reveal d3" aria-label="Talks on this page">
           <a href="#knot-theory">Knot Theory</a>
           <a href="#quantum-cryptography">Quantum Cryptography</a>
@@ -52,7 +56,7 @@
         <div class="talk-head reveal">
           <span class="eyebrow">Proseminar · Summer semester 2025</span>
           <h2 class="headline" id="t1">Knot theory in quantum computers?</h2>
-          <p class="lead">Why would physicists care about knots? A journey from Lord Kelvin’s knotted vortex atoms to the mathematics behind topological quantum computing.</p>
+          <p class="lead">Why would physicists care about knots? The talk goes from Lord Kelvin’s knotted vortex atoms to the mathematics behind topological quantum computing.</p>
           <div class="meta">
             <span class="chip"><strong>23 June 2025</strong></span>
             <span class="chip">Proseminar “Topological Materials as the Basis of New Quantum Technologies”</span>
@@ -105,7 +109,7 @@
       <div class="container">
         <div class="talk-head reveal">
           <span class="eyebrow">Proseminar · Winter semester 2025/26</span>
-          <h2 class="headline" id="t2"><span class="sr-only">Quantum cryptography.</span><span class="cipher" aria-hidden="true" data-caesar="#cipher-note">Quantum cryptography.</span></h2>
+          <h2 class="headline" id="t2"><span class="sr-only">Quantum cryptography</span><span class="cipher" aria-hidden="true" data-caesar="#cipher-note">Quantum cryptography</span></h2>
           <p class="cipher-note" id="cipher-note" aria-hidden="true"></p>
           <p class="lead">Today’s encryption relies on maths that is hard for classical computers — but not for quantum ones. What breaks, and what quantum physics offers in return.</p>
           <div class="meta">
@@ -148,7 +152,7 @@
           <div class="bb84-top">
             <div>
               <span class="eyebrow">Try it yourself</span>
-              <h3>The BB84 protocol, live.</h3>
+              <h3>A small BB84 simulation</h3>
               <p>Alice encodes random bits in the polarization of single photons, each time in a randomly chosen basis (+ or ×). Bob measures in a random basis too. Afterwards they compare bases publicly and keep only the matches. Now let Eve listen in.</p>
             </div>
             <div class="bb84-controls">
@@ -182,7 +186,7 @@
     <section class="section alt contact">
       <div class="container narrow">
         <h2 class="headline reveal">Want to hear more?</h2>
-        <p class="lead reveal d1">I’m always happy to talk about any of these topics.</p>
+        <p class="lead reveal d1">I’m happy to talk about any of these topics.</p>
         <div class="actions center reveal d2">
           <a class="btn" data-email data-user="theokarl.rohmann" data-domain="gmail.com" href="index.html#contact">Email me</a>
           <a class="more" href="index.html">Back to home</a>
@@ -193,7 +197,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p>© <span data-year>2026</span> Theo Rohmann · Hamburg, Germany</p>
+      <p>© <span data-year>2026</span> Theo Rohmann · Hamburg, Germany · Made with the help of Claude Opus 5.5</p>
       <nav aria-label="Footer">
         <a href="index.html">Home</a>
         <a href="talks.html">Talks</a>
