@@ -50,6 +50,35 @@
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
   document.querySelectorAll("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
 
+  /* ---------- Light / dark switch ----------
+     Without a choice the site follows the system setting. A click stores the
+     choice in localStorage; the inline script in <head> applies it on the next page. */
+  var root = document.documentElement;
+  var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  function currentTheme() { return root.getAttribute("data-theme") || (systemDark.matches ? "dark" : "light"); }
+  function syncThemeUI() {
+    var dark = currentTheme() === "dark";
+    document.querySelectorAll(".theme-toggle").forEach(function (b) {
+      b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      b.setAttribute("title", dark ? "Light mode" : "Dark mode");
+    });
+    if (root.hasAttribute("data-theme")) {
+      var bg = getComputedStyle(root).getPropertyValue("--bg").trim();
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", bg); });
+    }
+  }
+  document.querySelectorAll(".theme-toggle").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) { /* private mode: choice lasts for this page only */ }
+      syncThemeUI();
+      document.dispatchEvent(new CustomEvent("themechange"));
+    });
+  });
+  if (systemDark.addEventListener) systemDark.addEventListener("change", syncThemeUI);
+  syncThemeUI();
+
   /* ======================================================================
      Trefoil knot — rendered as a 3D tube with real over/under crossings.
      Parametrisation: x = sin t + 2 sin 2t, y = cos t − 2 cos 2t, z = −sin 3t
@@ -77,11 +106,17 @@
     var w = 0, h = 0, dpr = 1, bg = "#fff";
     var visible = true, raf = 0, dragging = false, lastX = 0;
 
+    var darkBg = false;
     function color(t, d) {
       var u = (1 - Math.cos(t)) / 2;            // 0 → 1 → 0 around the knot
-      var hue = 212 + u * 118;                   // blue → violet → pink
-      var light = 54 + d * 7;                    // nearer strands are lighter
-      return "hsl(" + hue.toFixed(1) + ",88%," + light.toFixed(1) + "%)";
+      var hue = 203 - u * 48;                    // ocean blue → turquoise → sea green
+      var light = (darkBg ? 52 : 36) + d * 7;    // brighter on dark backgrounds; nearer strands are lighter
+      return "hsl(" + hue.toFixed(1) + ",82%," + light.toFixed(1) + "%)";
+    }
+    function isDark(c) {
+      var m = String(c).match(/\d+(\.\d+)?/g);
+      if (!m || m.length < 3) return false;
+      return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255 < 0.5;
     }
 
     function draw() {
@@ -130,6 +165,7 @@
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       bg = backgroundOf(canvas.parentElement);
+      darkBg = isDark(bg);
       draw();
     }
 
@@ -146,6 +182,7 @@
     window.addEventListener("resize", resize);
     var mq = window.matchMedia("(prefers-color-scheme: dark)");
     if (mq.addEventListener) mq.addEventListener("change", resize);
+    document.addEventListener("themechange", resize);
 
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) {
